@@ -1,0 +1,34 @@
+# scripts/picorv32.view
+# Version:1.0 MMMC View Definition File
+
+if {[info exists env(PROJECT_DIR)] && $env(PROJECT_DIR) ne ""} {
+    set BASE_DIR $env(PROJECT_DIR)
+} else {
+    set BASE_DIR [pwd]
+}
+if {[info exists env(PDK_DIR)] && $env(PDK_DIR) ne ""} {
+    set PDK_DIR $env(PDK_DIR)
+} else {
+    set PDK_DIR "/home/rindv/my_lab/lib/pdk45"
+}
+
+set SLOW_LIB "$PDK_DIR/gsclib045_svt_v4.8/gsclib045/timing/slow_vdd1v0_basicCells.lib"
+set FAST_LIB "$PDK_DIR/gsclib045_svt_v4.8/gsclib045/timing/fast_vdd1v0_basicCells.lib"
+set QRC_TECH "$PDK_DIR/gsclib045_svt_v4.8/gsclib045/qrc/qx/gpdk045.tch"
+
+create_library_set -name lib_max -timing [list $SLOW_LIB]
+create_library_set -name lib_min -timing [list $FAST_LIB]
+
+create_rc_corner -name rc_max -qx_tech_file $QRC_TECH -T 125
+create_rc_corner -name rc_min -qx_tech_file $QRC_TECH -T 0
+
+create_constraint_mode -name func_mode \
+    -sdc_files [list "$BASE_DIR/outputs/syn/picorv32_syn.sdc"]
+
+create_delay_corner -name dc_max -library_set lib_max -rc_corner rc_max
+create_delay_corner -name dc_min -library_set lib_min -rc_corner rc_min
+
+create_analysis_view -name view_setup -constraint_mode func_mode -delay_corner dc_max
+create_analysis_view -name view_hold  -constraint_mode func_mode -delay_corner dc_min
+
+set_analysis_view -setup [list view_setup] -hold [list view_hold]
