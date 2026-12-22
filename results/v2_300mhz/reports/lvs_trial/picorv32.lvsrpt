@@ -1,0 +1,48 @@
+			*****************************************************
+			**                                                 **
+			**                L V S  R E P O R T               **
+			**                                                 **
+			*****************************************************
+
+
+Report File Name         : picorv32.lvsrpt
+ERC Summary File         : $LAB/datk1/pd_picorv32_v2_300mhz/reports/vt_alias_VtNmwx/result.sum
+LVS Comparison Report    : picorv32.lvsrpt.cls
+LVS Softchk Report       : picorv32.softchk
+Layout Name              : $LAB/datk1/pd_picorv32_v2_300mhz/reports/vt_alias_VtNmwx/picorv32_trial.gds ("picorv32")
+User Name                : nhatnt.2
+Creation Time            : Thu Dec 17 14:41:40 2026
+Current directory        : $LAB/datk1/pd_picorv32_v2_300mhz/reports/vt_alias_VtNmwx
+Pegasus Version          : 23.10-p015 Thu Aug 3 18:11:32 PDT 2023
+
+
+			*****************************************************
+			**                                                 **
+			**            D E V E X T  R E P O R T             **
+			**                                                 **
+			*****************************************************
+
+
+    LVS_SOFTCHK psubstrate -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK nwell_conn -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK Nburied -TYPE CONTACT   Total Result        0 (       0)
+
+Warnings and errors of connectivity for cell "picorv32"
+-------------------------------------------------------
+
+[WARN] Different labels for net 3893, it is assigned to "mem_la_wdata[0]":
+    [1] Label "mem_la_wdata[0]" on layer 1078(m3_label) at (184.475, 7.125)
+    [2] Label "pcpi_rs2[0]" on layer 1079(m4_label) at (135.100, 182.465)
+
+[WARN] Different labels for net 3895, it is assigned to "mem_la_wdata[4]":
+    [1] Label "mem_la_wdata[4]" on layer 1078(m3_label) at (184.475, 14.155)
+    [2] Label "pcpi_rs2[4]" on layer 1079(m4_label) at (129.500, 182.465)
+
+[WARN] Different labels for net 4012, it is assigned to "mem_la_wdata[2]":
+    [1] Label "mem_la_wdata[2]" on layer 1078(m3_label) at (184.475, 10.545)
+    [2] Label "pcpi_rs2[2]" on layer 1079(m4_label) at (132.300, 182.465)
+
+[WARN] Different labels for net 4013, it is assigned to "mem_la_wdata[7]":
+    [1] Label "mem_la_wdata[7]" on layer 1078(m3_label) at (184.475, 19.285)
+    [2] Label "pcpi_rs2[7]" on layer 1079(m4_label) at (125.300, 182.465)
+

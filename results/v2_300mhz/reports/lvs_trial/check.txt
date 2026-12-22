@@ -1,0 +1,18 @@
+Results $LAB/datk1/pd_picorv32_v2_300mhz/reports/vt_alias_VtNmwx
+Original GDS: reachable structures 342 Vt []
+Previous missing refs [(u'AND2X1', 2), (u'NAND3XL', 2), (u'MX2XL', 2), (u'ADDFX1', 2), (u'OAI22XL', 2), (u'CLKBUFX2', 2), (u'OAI31X1', 2), (u'NOR4X1', 2), (u'AND3XL', 2), (u'ADDHX1', 2)]
+Parents of OR3X1 [u'OR3X1HVT']
+HVT masters 63 instances 4122
+ADDFX1HVT GDS refs [u'ADDFX1'] LEF FOREIGN ADDFX1 identity True
+ADDHX1HVT GDS refs [u'ADDHX1'] LEF FOREIGN ADDHX1 identity True
+ADDHXLHVT GDS refs [u'ADDHXL'] LEF FOREIGN ADDHXL identity True
+OR3X1HVT GDS refs [u'OR3X1'] LEF FOREIGN OR3X1 identity True
+LVT masters 92 instances 1930
+ADDFX1LVT GDS refs [u'ADDFX1'] LEF FOREIGN ADDFX1 identity True
+ADDFXLLVT GDS refs [u'ADDFXL'] LEF FOREIGN ADDFXL identity True
+ADDHX1LVT GDS refs [u'ADDHX1'] LEF FOREIGN ADDHX1 identity True
+Identity aliases 155 unverified 0 []
+Trial: top cell unchanged, Vt layers [18, 23, 26, 27] missing references 0
+Starting Pegasus LVS on trial copy only $LAB/datk1/pd_picorv32_v2_300mhz/reports/vt_alias_VtNmwx
+Pegasus return code 0
+Results $LAB/datk1/pd_picorv32_v2_300mhz/reports/vt_alias_VtNmwx

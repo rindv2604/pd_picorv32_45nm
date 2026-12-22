@@ -1,0 +1,5 @@
+=== Multi-Vt Cell Breakdown (excluding 7970 FILL cells) ===
+Total Logic Cells : 6766 (100.0%)
+HVT Cells         : 4122 (60.9%)
+SVT Cells         : 714 (10.6%)
+LVT Cells         : 1930 (28.5%)

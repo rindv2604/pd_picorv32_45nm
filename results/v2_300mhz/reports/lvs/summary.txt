@@ -1,0 +1,20 @@
+INFO:    Command Line Options: -lvs -run_dir . -ui_data -top_cell picorv32 -source_top_cell picorv32 -source_verilog $LAB/datk1/pd_picorv32_v2_300mhz/outputs/pnr/picorv32_lvs.v -source_cdl $LAB/datk1/pd_picorv32_v2_300mhz/reports/lvs/gsclib045_allvt.cdl -gds $LAB/datk1/pd_picorv32_v2_300mhz/outputs/pnr/picorv32.gds $LAB/pdk45_link/gpdk045_v_6_0/pvs/pvlLVS.rul
+INFO:    LVS Summary
+         Total CPU Time        : 272(s)
+         Total Real Time       : 275(s)
+         Peak Memory Used      : 443.05(M)
+
+    ###########################################################################################
+    #                                                                                         #
+    # Run Result             : MISMATCH                                                       #
+    #                                                                                         #
+    # Run Summary            : [ERROR] Instance Subtype Mismatches                            #
+    #                        : [WARN]  Extraction Warnings (refer to Extraction Report File)  #
+    #                        : [INFO]  ERC Results: Empty                                     #
+    #                        : [INFO]  Some Sections Have Been Truncated                      #
+    #                        : [INFO]  Connectivity Matches                                   #
+    #                        : [INFO]  Unconnected Corresponding Top Cell Pin(s) Exists       #
+    # ERC Summary File       : result.sum                                                     #
+    # Extraction Report File : picorv32.lvsrpt                                                #
+    # Comparison Report File : picorv32.lvsrpt.cls                                            #
+    #                                                                                         #

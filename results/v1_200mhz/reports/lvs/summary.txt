@@ -1,0 +1,23 @@
+INFO:    Command Line Options: -lvs -run_dir . -ui_data -top_cell picorv32 -source_top_cell picorv32 -source_verilog $LAB/datk1/pd_picorv32_45nm/outputs/pnr/picorv32_lvs.v -source_cdl $LAB/LIBS/gsclib045/cdl/gsclib045.cdl -gds $LAB/datk1/pd_picorv32_45nm/outputs/pnr/picorv32.gds $LAB/gpdk045_v_6_0/pvs/pvlLVS.rul
+INFO:    LVS Summary
+         Total CPU Time        : 31(s)
+         Total Real Time       : 33(s)
+         Peak Memory Used      : 399.64(M)
+
+    ######################################################################################
+    #                                                                                    #
+    # Run Result             : MATCH                                                     #
+    #                                                                                    #
+    # Run Summary            : [INFO]  ERC Results: Empty                                #
+    #                        : [INFO]  Extraction Clean                                  #
+    #                        : [INFO]  Some Sections Have Been Truncated                 #
+    #                        : [INFO]  Unconnected Corresponding Top Cell Pin(s) Exists  #
+    # ERC Summary File       : result.sum                                                #
+    # Extraction Report File : picorv32.lvsrpt                                           #
+    # Comparison Report File : picorv32.lvsrpt.cls                                       #
+    #                                                                                    #
+    ######################################################################################
+
+INFO:    Checking in all SoftShare licenses.
+
+Pegasus finished normally. 2026-12-17 13:01:09
