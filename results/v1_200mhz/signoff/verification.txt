@@ -1,0 +1,13 @@
+v1b_drc/run.log:Pegasus 26.10-p012 2026-12-25 12:23:15 1242650 rocky
+v1b_drc/run.log:INFO:    Command Line Options: -drc -run_dir . -ui_data -gds $LAB/picoRV32/signoff_pih3420X/v1b.gds -top_cell picorv32 $LAB/lib/pdk45/gpdk045_v_6_0/pvs/pvlDRC.rul
+v1b_drc/run.log:INFO:    All selected rules completed
+v1b_drc/run.log:         Total DRC RuleChecks              : 562
+v1b_drc/run.log:         Total DRC Results                 : 0 (0)
+v1b_drc/run.log:Pegasus finished normally. 2026-12-25 12:23:43
+v1b_lvs/run.log:Pegasus 26.10-p012 2026-12-25 12:23:43 1242976 rocky
+v1b_lvs/run.log:INFO:    Command Line Options: -lvs -run_dir . -ui_data -top_cell picorv32 -source_top_cell picorv32 -source_verilog $LAB/picoRV32/pd_picorv32_45nm/outputs/pnr/picorv32_lvs.v -source_cdl $LAB/picoRV32/signoff_pih3420X/v1b_lvs/cells.cdl -gds $LAB/picoRV32/signoff_pih3420X/v1b.gds $LAB/lib/pdk45/gpdk045_v_6_0/pvs/pvlLVS.rul
+v1b_lvs/run.log:      # Comparison Run Result  : MATCH                                                               #
+v1b_lvs/run.log:      # Comparison Run Summary : [INFO]  Some Sections Have Been Truncated                           #
+v1b_lvs/run.log:      #                        : [INFO]  Unconnected Corresponding Top Cell Pin(s) Exists            #
+v1b_lvs/run.log:         # Extraction Run Summary : Clean           #
+v1b_lvs/run.log:Pegasus finished normally. 2026-12-25 12:24:24

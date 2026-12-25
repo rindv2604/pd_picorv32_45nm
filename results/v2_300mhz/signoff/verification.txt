@@ -1,0 +1,13 @@
+v2a_drc/run.log:Pegasus 26.10-p012 2026-12-25 12:22:12 1241792 rocky
+v2a_drc/run.log:INFO:    Command Line Options: -drc -run_dir . -ui_data -gds $LAB/picoRV32/signoff_pih3420X/v2a.gds -top_cell picorv32 $LAB/lib/pdk45/gpdk045_v_6_0/pvs/pvlDRC.rul
+v2a_drc/run.log:INFO:    All selected rules completed
+v2a_drc/run.log:         Total DRC RuleChecks              : 562
+v2a_drc/run.log:         Total DRC Results                 : 0 (0)
+v2a_drc/run.log:Pegasus finished normally. 2026-12-25 12:22:35
+v2a_lvs/run.log:Pegasus 26.10-p012 2026-12-25 12:22:58 1242336 rocky
+v2a_lvs/run.log:INFO:    Command Line Options: -lvs -run_dir . -ui_data -top_cell picorv32 -source_top_cell picorv32 -source_verilog $LAB/picoRV32/pd_picorv32_v2_300mhz/outputs/pnr/picorv32_lvs.v -source_cdl $LAB/picoRV32/signoff_pih3420X/v2a_lvs/cells.cdl -gds $LAB/picoRV32/signoff_pih3420X/v2a.gds $LAB/lib/pdk45/gpdk045_v_6_0/pvs/pvlLVS.rul
+v2a_lvs/run.log:      # Comparison Run Result  : MATCH                                                               #
+v2a_lvs/run.log:      # Comparison Run Summary : [INFO]  Some Sections Have Been Truncated                           #
+v2a_lvs/run.log:      #                        : [INFO]  Unconnected Corresponding Top Cell Pin(s) Exists            #
+v2a_lvs/run.log:         # Extraction Run Summary : [WARN] Extraction Warnings (refer to Extraction Report File) #
+v2a_lvs/run.log:Pegasus finished normally. 2026-12-25 12:23:59

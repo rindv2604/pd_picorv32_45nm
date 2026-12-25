@@ -30,6 +30,7 @@ RTL → Synthesis → Floorplanning → Power Distribution → Placement → CTS
   - [7. Power Analysis](#7-power-analysis)
   - [8. Physical Verification](#8-physical-verification)
   - [9. Layout Versus Schematic](#9-layout-versus-schematic)
+  - [Pegasus DRC on Merged GDSII](#pegasus-drc-on-merged-gdsii)
   - [10. GDSII and Design Outputs](#10-gdsii-and-design-outputs)
 - [Repository Structure](#repository-structure)
 - [Reproducing the Flow](#reproducing-the-flow)
@@ -56,7 +57,7 @@ The two runs use identical PicoRV32 RTL. V2 changes the library mix, clock gatin
 | Signal wire length, M2–M7 | 202,944.56 µm | 141,958.72 µm |
 | Estimated power | [1.4232 mW](results/v1_200mhz/reports/pnr/07_final_power.rpt) | [0.9528 mW](results/v2_300mhz/reports/pnr/07_final_power.rpt) |
 | Innovus DRC / connectivity / antenna violations | 0 / 0 / 0 | 0 / 0 / 0 |
-| Pegasus LVS | [MATCH](results/v1_200mhz/reports/lvs/summary.txt) | [MATCH on remapped trial GDS](results/v2_300mhz/reports/lvs_trial/summary.txt) |
+| Pre-ECO Pegasus LVS | [MATCH](results/v1_200mhz/reports/lvs/summary.txt) | [MATCH on remapped trial GDS](results/v2_300mhz/reports/lvs_trial/summary.txt) |
 
 ------------------------------------------------------------------------
 
@@ -76,7 +77,7 @@ Both runs use the default RV32I configuration with a dual-read register file and
 |:--|:--|
 | Cadence Genus 23.10 | Logic synthesis, technology mapping and clock gating |
 | Cadence Innovus 23.30 | Floorplanning, placement, CCOpt, NanoRoute, RC extraction, STA and power estimation |
-| Cadence Pegasus 23.10 | Layout versus schematic verification |
+| Cadence Pegasus 23.10 / 26.10-p012 | Initial LVS / merged GDSII DRC and post-ECO LVS |
 | GPDK045 v6.0 | 45 nm technology and verification rules |
 | GSCLIB045 v4.8 | SVT, HVT and LVT standard cells |
 
@@ -192,7 +193,7 @@ Innovus estimates power at 0.9 V in the setup view using a default activity fact
 |:--:|:--:|
 | ![V1 drc](results/v1_200mhz/images/07_drc.png) | ![V2 drc](results/v2_300mhz/images/07_drc_v2.png) |
 
-*Innovus reports zero routing DRC violations in both databases. Full rule-deck DRC on the final merged GDSII remains open.*
+*Innovus reports zero routing DRC violations in both databases. See [Pegasus DRC on merged GDSII](#pegasus-drc-on-merged-gdsii) for the subsequent layout corrections.*
 
 #### Connectivity
 
@@ -219,6 +220,43 @@ Innovus estimates power at 0.9 V in the setup view using a default activity fact
 Pegasus matched V1 against its reference netlist. For V2, the [original stream-out](results/v2_300mhz/reports/lvs/summary.txt) produced a **MISMATCH**. The follow-up run used `picorv32_trial.gds` after resolving aliases for 63 HVT and 92 LVT masters. The [mapping check](results/v2_300mhz/reports/lvs_trial/check.txt) records 155 verified aliases and zero missing references.
 
 > **V2 LVS scope** — The [Pegasus MATCH](results/v2_300mhz/reports/lvs_trial/summary.txt) applies to the remapped trial GDS. Repeating the original stream-out alone does not reproduce that result.
+
+### Pegasus DRC on Merged GDSII
+
+Pegasus 26.10-p012 ran all 562 checks in the GPDK045 v6.0 `pvs/pvlDRC.rul` deck on the merged layouts. After a layout ECO, both runs produced **zero DRC results**. Pegasus also matched each corrected layout against its original LVS reference netlist.
+
+| Check | V1 · 200 MHz | V2 · 300 MHz |
+|:--|--:|--:|
+| Initial DRC results | [170](results/v1_200mhz/signoff/before.sum) | [1,334](results/v2_300mhz/signoff/before.sum) |
+| Final DRC results | [0](results/v1_200mhz/signoff/after.sum) | [0](results/v2_300mhz/signoff/after.sum) |
+| Post-ECO LVS | [MATCH](results/v1_200mhz/signoff/verification.txt) | [MATCH](results/v2_300mhz/signoff/verification.txt) |
+| Design-only GDSII | [V1 ECO](results/v1_200mhz/signoff/picorv32_eco_design_only.gds.gz) | [V2 ECO](results/v2_300mhz/signoff/picorv32_eco_design_only.gds.gz) |
+
+- **V1** had 86 M1–M6 and 84 M2–M7 via-stack markers. Moving 134 via arrays and extending their landing pads resolved the overlapping stacks.
+- **V2** started from the LVS-matched Multi-Vt trial. The ECO moved four via arrays and bridged 1,330 narrow gaps in the NHVT, PHVT, NLVT and PLVT marker layers.
+- **Extraction notes** Both LVS runs report corresponding unconnected top-level pins. V2 also reports four nets with both `mem_la_wdata` and `pcpi_rs2` labels at bits 0, 2, 4 and 7. See the [V1 extraction report](results/v1_200mhz/signoff/extraction.rpt) and [V2 extraction report](results/v2_300mhz/signoff/extraction.rpt).
+
+The timing, power and routing figures above describe the Innovus checkpoints before the GDS edits. Post-ECO parasitic extraction and STA remain open. The DRC and LVS results apply to the merged files identified by the [V1 hashes](results/v1_200mhz/signoff/sha256.txt) and [V2 hashes](results/v2_300mhz/signoff/sha256.txt).
+
+#### Replaying the layout ECO
+
+Use Python with `klayout==0.30.14` and the original merged input matching the SHA-256 in the corresponding manifest. Each manifest records via master names, original positions, offsets and additional Vt rectangles in database units. The [replay script](scripts/apply_signoff_eco.py) rejects other input revisions. The archived design-only GDS files require external cell masters.
+
+```bash
+python scripts/apply_signoff_eco.py results/v1_200mhz/signoff/eco.json /path/to/picorv32.gds v1b.gds
+python scripts/apply_signoff_eco.py results/v2_300mhz/signoff/eco.json /path/to/picorv32_trial.gds v2a.gds
+
+for layout in v1b v2a; do
+    mkdir "${layout}_drc" || exit 1
+    (
+        cd "${layout}_drc" || exit 1
+        pegasus -drc -run_dir . -ui_data -gds "$PWD/../$layout.gds" \
+            -top_cell picorv32 "$PDK_DIR/gpdk045_v_6_0/pvs/pvlDRC.rul"
+    ) || exit 1
+done
+```
+
+The replayed layouts matched the checked layouts in a KLayout hierarchy and geometry comparison. GDS timestamps and record order can change file hashes.
 
 ### 10. GDSII and Design Outputs
 
@@ -330,7 +368,7 @@ Check both setup and hold again after any ECO. The final setup reports show zero
 
 | Check | V1 · 200 MHz | V2 · 300 MHz |
 |:--|:--|:--|
-| Setup and hold | ✅ PASS | ✅ PASS |
+| Setup and hold at the Innovus checkpoint | ✅ PASS | ✅ PASS |
 | Innovus DRC, connectivity and antenna | ✅ PASS | ✅ PASS |
-| Pegasus LVS | ✅ MATCH | ✅ MATCH on remapped trial |
-| Full sign-off DRC on merged GDSII | Pending | Pending |
+| Post-ECO Pegasus LVS | ✅ MATCH | ✅ MATCH |
+| Full sign-off DRC on merged GDSII | ✅ [PASS · 0 results](results/v1_200mhz/signoff/after.sum) | ✅ [PASS · 0 results](results/v2_300mhz/signoff/after.sum) |
