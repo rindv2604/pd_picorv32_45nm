@@ -1,0 +1,38 @@
+Total area of Standard cells: 32354.910 um^2
+Total area of Standard cells(Subtracting Physical Cells): 19208.430 um^2
+Total area of Macros: 0.000 um^2
+Total area of Blockages: 0.000 um^2
+Total area of Pad cells: 0.000 um^2
+Total area of Core: 32354.910 um^2
+Total area of Chip: 39977.938 um^2
+Effective Utilization: 1.0000e+00
+Number of Cell Rows: 105
+% Pure Gate Density #1 (Subtracting BLOCKAGES): 100.000%
+% Pure Gate Density #2 (Subtracting BLOCKAGES and Physical Cells): 59.368%
+% Pure Gate Density #3 (Subtracting MACROS): 100.000%
+% Pure Gate Density #4 (Subtracting MACROS and Physical Cells): 59.368%
+% Pure Gate Density #5 (Subtracting MACROS and BLOCKAGES): 100.000%
+% Pure Gate Density #6 (Subtracting MACROS and BLOCKAGES for insts are not placed): 59.368%
+% Core Density (Counting Std Cells and MACROs): 100.000%
+% Core Density #2(Subtracting Physical Cells): 59.368%
+% Chip Density (Counting Std Cells and MACROs and IOs): 80.932%
+% Chip Density #2(Subtracting Physical Cells): 48.048%
+# Macros within 5 sites of IO pad: No
+Macro halo defined?: No
+
+==============================
+Wire Length Distribution
+==============================
+Total Metal1 wire length: 0.0000 um
+Total Metal2 wire length: 33722.1600 um
+Total Metal3 wire length: 42499.1450 um
+Total Metal4 wire length: 36674.9800 um
+Total Metal5 wire length: 20040.4600 um
+Total Metal6 wire length: 5200.5000 um
+Total Metal7 wire length: 0.0000 um
+Total Metal8 wire length: 0.0000 um
+Total Metal9 wire length: 0.0000 um
+Total Metal10 wire length: 0.0000 um
+Total Metal11 wire length: 0.0000 um
+Total wire length: 138137.2450 um
+Average wire length/net: 17.7281 um

@@ -1,0 +1,15 @@
+/ghz/
+/speed_eco/
+/route2/
+/route_sta/
+/fine_sta/
+/*.gds
+/checkvt/
+/signoff/
+/tests/*.vvp
+/tests/*.log
+/tests/*.o
+/tests/start.S
+/tests/link.ld
+/tests/suite.elf
+/tests/suite.bin

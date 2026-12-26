@@ -1,0 +1,41 @@
+# scripts/picorv32.view
+# Version:1.0 MMMC View Definition File (Multi-Vt: SVT + HVT + LVT)
+
+if {[info exists env(PROJECT_DIR)] && $env(PROJECT_DIR) ne ""} {
+    set BASE_DIR $env(PROJECT_DIR)
+} else {
+    set BASE_DIR [pwd]
+}
+if {[info exists env(PDK_DIR)] && $env(PDK_DIR) ne ""} {
+    set PDK_DIR $env(PDK_DIR)
+} else {
+    set PDK_DIR "$env(HOME)/my_lab/lib/pdk45"
+}
+
+set LIB_ROOT "$PDK_DIR/gsclib045_svt_v4.8"
+set QRC_TECH "$LIB_ROOT/gsclib045/qrc/qx/gpdk045.tch"
+
+create_library_set -name lib_max -timing [list \
+    "$LIB_ROOT/gsclib045/timing/slow_vdd1v2_basicCells.lib" \
+    "$LIB_ROOT/gsclib045_hvt/timing/slow_vdd1v2_basicCells_hvt.lib" \
+    "$LIB_ROOT/gsclib045_lvt/timing/slow_vdd1v2_basicCells_lvt.lib" \
+]
+create_library_set -name lib_min -timing [list \
+    "$LIB_ROOT/gsclib045/timing/fast_vdd1v2_basicCells.lib" \
+    "$LIB_ROOT/gsclib045_hvt/timing/fast_vdd1v2_basicCells_hvt.lib" \
+    "$LIB_ROOT/gsclib045_lvt/timing/fast_vdd1v2_basicCells_lvt.lib" \
+]
+
+create_rc_corner -name rc_max -qx_tech_file $QRC_TECH -T 125
+create_rc_corner -name rc_min -qx_tech_file $QRC_TECH -T 0
+
+create_constraint_mode -name func_mode \
+    -sdc_files [list "$BASE_DIR/outputs/syn/picorv32_syn.sdc"]
+
+create_delay_corner -name dc_max -library_set lib_max -rc_corner rc_max
+create_delay_corner -name dc_min -library_set lib_min -rc_corner rc_min
+
+create_analysis_view -name view_setup -constraint_mode func_mode -delay_corner dc_max
+create_analysis_view -name view_hold  -constraint_mode func_mode -delay_corner dc_min
+
+set_analysis_view -setup [list view_setup] -hold [list view_hold]

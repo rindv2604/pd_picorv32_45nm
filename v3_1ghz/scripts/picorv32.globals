@@ -1,0 +1,25 @@
+# scripts/picorv32.globals (Multi-Vt LEF: tech.lef MUST be first)
+if {[info exists env(PROJECT_DIR)] && $env(PROJECT_DIR) ne ""} {
+    set BASE_DIR $env(PROJECT_DIR)
+} else {
+    set BASE_DIR [pwd]
+}
+if {[info exists env(PDK_DIR)] && $env(PDK_DIR) ne ""} {
+    set PDK_DIR $env(PDK_DIR)
+} else {
+    set PDK_DIR "$env(HOME)/my_lab/lib/pdk45"
+}
+
+set LIB_ROOT "$PDK_DIR/gsclib045_svt_v4.8"
+set init_lef_file [list \
+    "$LIB_ROOT/gsclib045/lef/gsclib045_tech.lef" \
+    "$LIB_ROOT/gsclib045/lef/gsclib045_macro.lef" \
+    "$LIB_ROOT/gsclib045_hvt/lef/gsclib045_hvt_macro.lef" \
+    "$LIB_ROOT/gsclib045_lvt/lef/gsclib045_lvt_macro.lef" \
+]
+
+set init_verilog   "$BASE_DIR/outputs/syn/picorv32_syn.v"
+set init_top_cell  "picorv32"
+set init_mmmc_file "$BASE_DIR/scripts/picorv32.view"
+set init_pwr_net   "VDD"
+set init_gnd_net   "VSS"
